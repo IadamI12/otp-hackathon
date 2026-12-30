@@ -16,7 +16,7 @@ Végül a szolgáltatás felhasználói felülete a localhost 8501 - es portján
 A litellm helyes működését ezzel a paranccsal lehet tesztelni:
 
     curl http://localhost:4000/v1/chat/completions \
-        -H "Authorization: Bearer sk-7265e9cb41a7c10c5f6d11d7281d7ebfe10573ed7dfced8b7d90b619a4799e94" \
+        -H "Authorization: Bearer $litellm-master-key" \
         -H "Content-Type: application/json" \
         -d '{
       "model": "coding-low",
