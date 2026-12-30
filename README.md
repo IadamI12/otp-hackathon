@@ -3,6 +3,8 @@
 A Hackathon döntőjére készült beadása a Könnyed Majonéz csapatnak.
 
 ## Projekt indítása
+Először létre kell hozni a gyökérmappában egy .env fájlt a kulcsokkal a modellekhez és as litellm hez. (Discord)
+
 Gyökérmappában az alábbi parancs kiadásával:
 
     docker compose up
