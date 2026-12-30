@@ -7,9 +7,9 @@ Először létre kell hozni a gyökérmappában egy .env fájlt a kulcsokkal a m
 
 Gyökérmappában az alábbi parancs kiadásával:
 
-    docker compose up
+    docker compose up --build
 
-Ez először buildeli a pythont futtató konténereket a mellettük található dockerfile alapján, illetve letölti az eleve használatra kész imageket (ghcr.io/berriai/litellm). Utána pedig elindítja mindegyiket.
+Ez először buildeli a pythont futtató konténereket a mellettük található dockerfile alapján, illetve letölti az eleve használatra kész imageket (ghcr.io/berriai/litellm). Utána pedig elindítja mindegyiket. A --build flag azért kell, ha módosítod valamelyik python fájlt akkor mindenképp újra buildeljen.
 Végül a szolgáltatás felhasználói felülete a localhost 8501 - es portján érhető el.
 
 ## Litellm teszt
