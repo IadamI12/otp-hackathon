@@ -23,4 +23,5 @@ A litellm helyes működését ezzel a paranccsal lehet tesztelni:
       "messages": [{"role": "user", "content": "Reply with exactly: OK"}]
     }'
 
-<img width="330" height="330" alt="image" src="https://github.com/user-attachments/assets/1b5b55a7-ccfc-45b4-9e76-b50ec839b812" />
+<img width="300" height="300" alt="image" src="https://github.com/user-attachments/assets/1977c06a-d651-4d15-a253-281e9903d1d3" />
+
