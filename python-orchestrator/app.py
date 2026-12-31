@@ -2,6 +2,7 @@ import os
 
 import httpx
 from fastapi import FastAPI, HTTPException
+from pydantic import BaseModel
 
 LITELLM_BASE_URL = os.environ.get("LITELLM_BASE_URL", "http://litellm:4000")
 LITELLM_MASTER_KEY = os.environ.get("LITELLM_MASTER_KEY", "")
@@ -9,18 +10,26 @@ DEFAULT_MODEL = os.environ.get("DEFAULT_MODEL", "coding-low")
 
 app = FastAPI(title="Routing Orchestrator")
 
+class ChatRequest(BaseModel):
+    prompt: str
+    model: str | None = None
+
 #health check
 @app.get("/health")
 def health():
     return {"status": "ok"}
 
-#bejövő üzenet, egyenlőre csak egy gombnyomásra küld fix üzenetet
+#bejövő üzenet, egyelőre csak egy gombnyomásra küld fix üzenetet
 @app.post("/chat")
-async def chat():
-    """Minimal passthrough: forward a fixed request to the LiteLLM gateway."""
+async def chat(req: ChatRequest):
+    """Forward the user's prompt to the LiteLLM gateway."""
+    clean_prompt = req.prompt.strip()
+    if not clean_prompt:
+        raise HTTPException(status_code=400, detail="Prompt must not be empty.")
+    
     payload = {
-        "model": DEFAULT_MODEL,
-        "messages": [{"role": "user", "content": "Reply with exactly: OK"}],
+        "model": req.model or DEFAULT_MODEL,
+        "messages": [{"role": "user", "content": clean_prompt}],
     }
     headers = {"Authorization": f"Bearer {LITELLM_MASTER_KEY}"}
 
