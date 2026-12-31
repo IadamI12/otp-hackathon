@@ -9,6 +9,20 @@ services:
       - ORCHESTRATOR_BASE_URL=http://orchestrator:8000
     restart: unless-stopped
 
+  orchestrator:
+    build: ./python-orchestrator
+    container_name: router-orchestrator
+    ports:
+      - "8000:8000"
+    environment:
+      - LITELLM_BASE_URL=http://litellm:4000
+      - DEFAULT_MODEL=coding-low
+    env_file:
+      - .env
+    depends_on:
+      - litellm
+    restart: unless-stopped
+
   litellm:
     image: ghcr.io/berriai/litellm:main-latest
     container_name: router-litellm

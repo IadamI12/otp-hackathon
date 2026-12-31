@@ -23,5 +23,7 @@ A litellm helyes működését ezzel a paranccsal lehet tesztelni:
       "messages": [{"role": "user", "content": "Reply with exactly: OK"}]
     }'
 
+Már van a frontend oldalon egy gomb ami ugyanezt a tesztet hajtja végre.
+
 <img width="300" height="300" alt="image" src="https://github.com/user-attachments/assets/1977c06a-d651-4d15-a253-281e9903d1d3" />
 
